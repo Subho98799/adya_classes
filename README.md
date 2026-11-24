@@ -1,36 +1,55 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Adya Classes
 
-## Getting Started
+Marketing site for Adya Classes, a 1-on-1 home tuition service across Jharkhand.
+The design is built around a marked answer sheet: warm paper, ruled margins and a
+terracotta pen mark. See [DESIGN.md](./DESIGN.md) for the concept, art direction and
+the decisions taken during QA.
 
-First, run the development server:
+## Stack
+
+- Next.js 16 (App Router, Turbopack)
+- React 19
+- Tailwind CSS 4 imported in `src/app/globals.css`, with the page itself written as
+  hand-authored CSS against design tokens
+- `next/font` for Fraunces, Plus Jakarta Sans and JetBrains Mono
+
+## Running locally
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+npm run build   # production build
+npm start       # serve the production build
+npm run lint    # eslint
+npx tsc --noEmit
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Structure
 
-## Learn More
+```text
+src/app/            layout, page, 404, robots, sitemap, fonts, global styles
+src/components/     Header, Hero, QueryForm, Tutors, Stories, Faq, Footer, icons
+src/data/site.ts    all copy, tutors, stories, FAQs and contact details
+public/             hero photo, OG card
+art/                source SVG for the hero answer sheet
+.candidates/        scratch scripts used to raster the artwork and take previews
+```
 
-To learn more about Next.js, take a look at the following resources:
+The hero image is generated from `art/hero-desk.svg`. Re-raster it with:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```bash
+node .candidates/raster.mjs
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+This writes a 1400x1750 `public/hero-desk.webp` with the artwork filling the canvas.
 
-## Deploy on Vercel
+## Content to replace before publishing
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+The copy ships with a fictional demo set. Replace the placeholders listed at the end
+of [DESIGN.md](./DESIGN.md): WhatsApp number, email, tutor names and quotes,
+testimonials, metrics and the site URL in `src/data/site.ts`.
