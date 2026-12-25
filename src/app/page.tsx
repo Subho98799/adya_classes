@@ -8,6 +8,7 @@ import { Stories } from '@/components/Stories';
 import { QueryForm } from '@/components/QueryForm';
 import { Faq } from '@/components/Faq';
 import { parentPoints } from '@/data/site';
+import { ParentGroups } from '@/components/ParentGroups';
 import { ArrowRight, Check, ShieldCheck } from '@/components/icons';
 
 export default function Home() {
@@ -50,15 +51,7 @@ export default function Home() {
             </div>
           </div>
 
-          <div className="parents__list" data-reveal-group>
-            {parentPoints.map((point) => (
-              <div className="parent-row" key={point.n} data-reveal-item>
-                <p className="parent-row__n">{point.n}</p>
-                <h3>{point.title}</h3>
-                <p>{point.body}</p>
-              </div>
-            ))}
-          </div>
+          <ParentGroups groups={parentPoints} />
         </div>
       </section>
 

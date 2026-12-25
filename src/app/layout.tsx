@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
+import { StickyCta } from '@/components/StickyCta';
 import { Motion } from '@/components/Motion';
 import { site } from '@/data/site';
 import { body, display, mono } from './fonts';
@@ -86,7 +87,6 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
       suppressHydrationWarning
     >
       <body>
-        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
         <Motion />
         <a className="skip-link" href="#main">
           Skip to content
@@ -97,6 +97,7 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
           {children}
         </main>
         <Footer />
+        <StickyCta />
 
         <script
           type="application/ld+json"

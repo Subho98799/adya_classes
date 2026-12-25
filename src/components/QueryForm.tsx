@@ -162,7 +162,7 @@ export function QueryForm() {
           </h2>
           <p className="book__copy">
             Tell us the class, the subject and the locality. We reply on WhatsApp with a teacher and a
-            time that fits your evening, so the free demo class is with the right person.
+            time that fits your evening. Timing and teacher preference are optional.
           </p>
 
           <ul className="book__assure">
@@ -256,7 +256,7 @@ export function QueryForm() {
             ) : (
               <form className="form" onSubmit={onSubmit} noValidate>
                 <div className="form__group">
-                  <p className="form__group-head">01 / The student</p>
+                  <p className="form__group-head">01 / Student details</p>
                   <div className="form__row">
                     <div className="field">
                       <label className="field__label" htmlFor="f-name">
@@ -355,7 +355,7 @@ export function QueryForm() {
                 </div>
 
                 <div className="form__group">
-                  <p className="form__group-head">02 / The doubt</p>
+                  <p className="form__group-head">02 / Subject needed</p>
                   <fieldset className="field" id="f-subjects">
                     <legend className="field__label">
                       Subjects needed <span>Pick more than one if it applies</span>
@@ -381,7 +381,7 @@ export function QueryForm() {
                 </div>
 
                 <div className="form__group">
-                  <p className="form__group-head">03 / The visit</p>
+                  <p className="form__group-head">03 / Location and schedule</p>
                   <div className="form__row">
                     <div className="field">
                       <label className="field__label" htmlFor="f-city">
@@ -432,7 +432,9 @@ export function QueryForm() {
                   </div>
 
                   <fieldset className="field">
-                    <legend className="field__label">Preferred timing</legend>
+                    <legend className="field__label">
+                      Preferred timing <span>Optional</span>
+                    </legend>
                     <div className="ticks">
                       {timingOptions.map((option) => (
                         <label className="tick" key={option}>
@@ -450,7 +452,9 @@ export function QueryForm() {
                   </fieldset>
 
                   <fieldset className="field">
-                    <legend className="field__label">Anything else</legend>
+                    <legend className="field__label">
+                      Other preferences <span>Optional</span>
+                    </legend>
                     <div className="ticks">
                       <label className="tick">
                         <input
@@ -477,7 +481,8 @@ export function QueryForm() {
 
                 <div className="form__foot">
                   <p className="form__privacy">
-                    Free demo classes for all classes. No registration fee, no card.
+                    Fields marked Optional can be skipped. Free demo classes for all classes. No
+                    registration fee, no card.
                   </p>
                   <button type="submit" className="btn form__submit">
                     Request my free demo class

@@ -8,6 +8,8 @@ export function Tutors() {
   const [city, setCity] = useState('All');
   const [subject, setSubject] = useState('All');
   const [open, setOpen] = useState<string | null>(null);
+  const [showAll, setShowAll] = useState(false);
+  const INITIAL_COUNT = 4;
 
   const list = tutors.filter(
     (tutor) =>
@@ -48,6 +50,7 @@ export function Tutors() {
                 onClick={() => {
                   setCity(option);
                   setOpen(null);
+                  setShowAll(false);
                 }}
               >
                 {option}
@@ -65,6 +68,7 @@ export function Tutors() {
                 onClick={() => {
                   setSubject(option);
                   setOpen(null);
+                  setShowAll(false);
                 }}
               >
                 {option}
@@ -76,7 +80,7 @@ export function Tutors() {
           </p>
         </div>
 
-        <div className="tutor-index" data-reveal>
+        <div className="tutor-index" id="tutor-list" data-reveal data-expanded={showAll}>
           <div className="tutor-index__head" aria-hidden="true">
             <span>No.</span>
             <span>Teacher</span>
@@ -89,7 +93,11 @@ export function Tutors() {
           {list.map((tutor, index) => {
             const isOpen = open === tutor.id;
             return (
-              <article className="tutor-row" key={tutor.id} data-open={isOpen}>
+              <article
+                className={`tutor-row${index >= INITIAL_COUNT ? ' tutor-row--extra' : ''}`}
+                key={tutor.id}
+                data-open={isOpen}
+              >
                 <button
                   type="button"
                   className="tutor-row__summary"
@@ -146,6 +154,23 @@ export function Tutors() {
             );
           })}
         </div>
+
+        {list.length > INITIAL_COUNT && (
+          <div className="tutor-more">
+            <button
+              type="button"
+              className="btn btn--sm tutor-more__btn"
+              aria-expanded={showAll}
+              aria-controls="tutor-list"
+              onClick={() => {
+                setShowAll((value) => !value);
+                if (showAll) setOpen(null);
+              }}
+            >
+              {showAll ? 'Show fewer teachers' : `View all ${list.length} teachers`}
+            </button>
+          </div>
+        )}
 
         {list.length === 0 && (
           <div className="empty">

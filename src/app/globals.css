@@ -1916,6 +1916,9 @@ html.lenis body {
 .tutor-row__demo {
   align-self: start;
 }
+.tutor-more {
+  display: none;
+}
 .empty {
   border: 2px dashed var(--ink);
   border-radius: var(--radius);
@@ -2001,41 +2004,105 @@ html.lenis body {
 .parents__list {
   grid-column: 7 / -1;
   display: grid;
-  grid-template-columns: 1fr 1fr;
   border-top: 2px solid rgba(255, 255, 255, 0.35);
   align-content: start;
 }
-.parent-row {
-  padding: 1.4rem 1.5rem 1.9rem 0;
+.parent-group {
+  padding: 1.35rem 0 1.5rem;
   border-bottom: 2px solid rgba(255, 255, 255, 0.3);
 }
-.parent-row:nth-child(odd) {
-  border-right: 2px solid rgba(255, 255, 255, 0.3);
+.parent-group:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
 }
-.parent-row:nth-child(even) {
-  padding-left: 1.5rem;
-  padding-right: 0;
-}
-.parent-row__n {
+.parent-group__n {
   font-family: var(--f-mono);
   font-size: 0.6rem;
   font-weight: 700;
   letter-spacing: 0.12em;
   color: var(--hl);
 }
-.parent-row h3 {
-  margin-top: 0.6rem;
+.parent-group__title {
+  margin-top: 0.55rem;
   font-family: var(--f-display);
-  font-size: 1.3rem;
+  font-size: 1.35rem;
   font-weight: 700;
   line-height: 1.15;
   letter-spacing: -0.015em;
 }
-.parent-row p {
-  margin-top: 0.45rem;
+.parent-group__items {
+  list-style: none;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.9rem 1.5rem;
+  margin-top: 0.85rem;
+}
+.parent-group__items h4 {
+  font-size: 0.875rem;
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--paper-on-dark);
+}
+.parent-group__items p {
+  margin-top: 0.3rem;
   color: var(--forest-muted);
   font-size: 0.8125rem;
-  line-height: 1.6;
+  line-height: 1.55;
+}
+.parent-group__panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.35s var(--ease);
+}
+.parent-group__panel[data-open="true"] {
+  grid-template-rows: 1fr;
+}
+.parent-group__panel > div {
+  overflow: hidden;
+}
+.parent-group__btn {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  width: 100%;
+  text-align: left;
+  color: inherit;
+}
+.parent-group__btn .parent-group__n {
+  flex: none;
+  margin: 0;
+}
+.parent-group__btn .parent-group__title {
+  flex: 1;
+  margin-top: 0;
+}
+.parent-group__icon {
+  position: relative;
+  width: 14px;
+  height: 14px;
+  flex: none;
+}
+.parent-group__icon::before,
+.parent-group__icon::after {
+  content: "";
+  position: absolute;
+  background: var(--hl);
+  transition: transform 0.3s var(--ease);
+}
+.parent-group__icon::before {
+  left: 0;
+  right: 0;
+  top: 6px;
+  height: 2px;
+}
+.parent-group__icon::after {
+  top: 0;
+  bottom: 0;
+  left: 6px;
+  width: 2px;
+}
+.parent-group__btn[aria-expanded="true"] .parent-group__icon::after {
+  transform: scaleY(0);
 }
 .parents__stamp {
   position: relative;
@@ -2121,6 +2188,8 @@ html.lenis body {
 .story-stage {
   position: relative;
   touch-action: pan-y;
+  -webkit-user-select: none;
+  user-select: none;
   display: grid;
   grid-template-columns: repeat(12, 1fr);
   column-gap: var(--gap);
@@ -2135,6 +2204,9 @@ html.lenis body {
 .story-stage__main {
   grid-column: 1 / 9;
   position: relative;
+}
+.story-stage[data-dragging="true"] {
+  cursor: grabbing;
 }
 .story-stage__kind {
   display: inline-block;
@@ -3161,6 +3233,11 @@ html.lenis body {
   }
 }
 
+/* Mobile-only sticky demo button. Hidden on larger screens. */
+.sticky-cta {
+  display: none;
+}
+
 /* ------------------------------------------------------------------
    Responsive
    ------------------------------------------------------------------ */
@@ -3501,13 +3578,27 @@ html.lenis body {
   .tutor-row__quote {
     font-size: 1rem;
   }
-  .parents__list {
-    grid-template-columns: 1fr;
+  .tutor-index[data-expanded="false"] .tutor-row--extra {
+    display: none;
   }
-  .parent-row,
-  .parent-row:nth-child(even) {
-    padding: 1.2rem 0 1.4rem;
-    border-right: 0;
+  .tutor-more {
+    display: flex;
+    justify-content: center;
+    margin-top: 1rem;
+  }
+  .parent-group {
+    padding: 0.95rem 0 1.15rem;
+  }
+  .parent-group[data-open="false"] {
+    padding-bottom: 0.95rem;
+  }
+  .parent-group:last-child {
+    padding-bottom: 0;
+  }
+  .parent-group__items {
+    grid-template-columns: 1fr;
+    gap: 0.65rem;
+    margin-top: 0.65rem;
   }
   .story-stage {
     min-height: 0;
@@ -3595,6 +3686,36 @@ html.lenis body {
   }
   .menu__link {
     font-size: clamp(1.8rem, 8vw, 2.7rem);
+  }
+  .footer {
+    padding-bottom: calc(66px + env(safe-area-inset-bottom));
+  }
+  .sticky-cta {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 45;
+    display: flex;
+    padding: 0.55rem var(--gutter) calc(0.55rem + env(safe-area-inset-bottom));
+    background: var(--paper);
+    border-top: 2.5px solid var(--ink);
+    transform: translateY(110%);
+    visibility: hidden;
+    transition: transform 0.3s var(--ease), visibility 0.3s;
+  }
+  .sticky-cta[data-show="true"] {
+    transform: translateY(0);
+    visibility: visible;
+  }
+  body.menu-open .sticky-cta {
+    transform: translateY(110%);
+    visibility: hidden;
+  }
+  .sticky-cta__btn {
+    width: 100%;
+    min-height: 46px;
+    padding-block: 0.7rem;
   }
 }
 

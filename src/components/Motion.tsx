@@ -7,6 +7,9 @@ const prefersReduced = () =>
 
 export function Motion() {
   useLayoutEffect(() => {
+    // Add the "js" class only after React runs, so content stays visible if
+    // scripts fail to load.
+    document.documentElement.classList.add('js');
     const reduce = prefersReduced();
 
     /* Anchor scrolling: native smooth scroll, close the mobile menu via adya:scroll. */
@@ -38,6 +41,7 @@ export function Motion() {
 
     if (reduce) {
       return () => {
+        document.documentElement.classList.remove('js');
         window.removeEventListener('adya:scroll', onScrollRequest);
         document.removeEventListener('click', onClick, true);
       };
@@ -159,6 +163,7 @@ export function Motion() {
     window.addEventListener('resize', onScroll);
 
     return () => {
+      document.documentElement.classList.remove('js');
       window.removeEventListener('adya:scroll', onScrollRequest);
       document.removeEventListener('click', onClick, true);
       window.removeEventListener('scroll', onScroll);

@@ -18,6 +18,7 @@ const reduceMotion = () =>
 export function Stories() {
   const [tab, setTab] = useState<(typeof tabs)[number]['id']>('all');
   const [index, setIndex] = useState(0);
+  const [dragging, setDragging] = useState(false);
   const stage = useRef<HTMLDivElement>(null);
   const direction = useRef(1);
   const busy = useRef(false);
@@ -128,16 +129,24 @@ export function Stories() {
     setIndex(0);
   };
 
+  const endDrag = () => {
+    dragStart.current = null;
+    setDragging(false);
+  };
+
   const onPointerDown = (event: ReactPointerEvent<HTMLDivElement>) => {
-    if (event.pointerType === 'mouse') return;
+    if (event.pointerType === 'mouse' || list.length < 2) return;
     dragStart.current = event.clientX;
+    setDragging(true);
+    event.currentTarget.setPointerCapture?.(event.pointerId);
   };
 
   const onPointerUp = (event: ReactPointerEvent<HTMLDivElement>) => {
     if (dragStart.current === null) return;
     const dx = event.clientX - dragStart.current;
-    dragStart.current = null;
-    if (Math.abs(dx) > 44) move(dx < 0 ? 1 : -1);
+    const threshold = Math.min(64, Math.max(36, event.currentTarget.clientWidth * 0.1));
+    endDrag();
+    if (Math.abs(dx) > threshold) move(dx < 0 ? 1 : -1);
   };
 
   const onKeyDown = (event: ReactKeyboardEvent<HTMLElement>) => {
@@ -193,12 +202,12 @@ export function Stories() {
           aria-roledescription="carousel"
           aria-label="Student and parent stories"
           aria-keyshortcuts="ArrowLeft ArrowRight"
+          data-dragging={dragging}
           onKeyDown={onKeyDown}
           onPointerDown={onPointerDown}
           onPointerUp={onPointerUp}
-          onPointerCancel={() => {
-            dragStart.current = null;
-          }}
+          onPointerCancel={endDrag}
+          onLostPointerCapture={endDrag}
         >
           <p className="sr-only">Use the left and right arrow keys to move between stories.</p>
           <div className="story-stage__main" aria-live="polite">

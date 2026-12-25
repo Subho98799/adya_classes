@@ -258,33 +258,45 @@ export const stories: Story[] = [
 export const parentPoints = [
   {
     n: '01',
-    title: 'Experienced, qualified teachers',
-    body: 'Subject interviews, a teaching demo and a background conversation before a teacher is assigned to your child.',
+    title: 'Quality teaching',
+    items: [
+      {
+        title: 'Experienced, qualified teachers',
+        body: 'Subject interviews, a teaching demo and a background conversation before a teacher is assigned to your child.',
+      },
+      {
+        title: 'Teacher replacement',
+        body: 'If the teaching style is not working, tell us. We arrange a replacement teacher without restarting the process or charging for the change.',
+      },
+    ],
   },
   {
     n: '02',
-    title: 'Teacher replacement',
-    body: 'If the teaching style is not working, tell us. We arrange a replacement teacher without restarting the process or charging for the change.',
+    title: 'Personalised learning',
+    items: [
+      {
+        title: 'Personalised learning plan',
+        body: 'The first demo tells us where the child actually is. Lessons, practice and revision are planned around that gap, not around a fixed syllabus calendar.',
+      },
+      {
+        title: 'Focused concepts, not rote learning',
+        body: 'We teach the reasoning behind the answer, so the same idea still works when the question is phrased differently in the exam.',
+      },
+    ],
   },
   {
     n: '03',
-    title: 'Personalised learning plan',
-    body: 'The first demo tells us where the child actually is. Lessons, practice and revision are planned around that gap, not around a fixed syllabus calendar.',
-  },
-  {
-    n: '04',
-    title: 'Regular progress tracking',
-    body: 'Short tests, chapter checkpoints and a weekly note on what improved and what still needs work, shared with the parent.',
-  },
-  {
-    n: '05',
-    title: 'Parent support & communication',
-    body: 'You are not guessing from a report card. Attendance, homework and concerns are a WhatsApp message away.',
-  },
-  {
-    n: '06',
-    title: 'Focused concepts, not rote learning',
-    body: 'We teach the reasoning behind the answer, so the same idea still works when the question is phrased differently in the exam.',
+    title: 'Parent involvement',
+    items: [
+      {
+        title: 'Regular progress tracking',
+        body: 'Short tests, chapter checkpoints and a weekly note on what improved and what still needs work, shared with the parent.',
+      },
+      {
+        title: 'Parent support & communication',
+        body: 'You are not guessing from a report card. Attendance, homework and concerns are a WhatsApp message away.',
+      },
+    ],
   },
 ];
 
