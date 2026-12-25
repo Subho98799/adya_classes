@@ -40,5 +40,7 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 
-# QA screenshots
+# QA screenshots and scratch work
 .shots/
+.candidates/
+.freebuff/

@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
 import { nav, site } from '@/data/site';
 import { ArrowRight, WhatsApp } from './icons';
+import { Logo } from './Logo';
 
 export function Header() {
   const [open, setOpen] = useState(false);
@@ -62,9 +63,8 @@ export function Header() {
     <>
       <header className="site-header">
         <div className="wrap header__inner">
-          <Link className="brand" href="/" aria-label={`${site.name}, home`}>
-            Adya Classes<span className="brand__dot">.</span>
-            <span className="brand__sub">Jharkhand</span>
+          <Link className="brand brand--logo" href="/">
+            <Logo priority />
           </Link>
 
           <nav className="nav" aria-label="Primary">
@@ -83,10 +83,10 @@ export function Header() {
               rel="noopener noreferrer"
             >
               <WhatsApp size={13} />
-              WhatsApp
+              {site.phone.replace('+91 ', '')}
             </a>
-            <a href="#book" className="btn btn--sm header__cta">
-              Book a demo
+            <a href="#book" className="btn btn--sm btn--yellow header__cta">
+              Book a free demo
               <ArrowRight />
             </a>
             <button
@@ -116,9 +116,10 @@ export function Header() {
         data-open={open}
       >
         <div className="menu__top">
-          <span className="menu__brand">
-            Adya Classes<i>.</i>
-          </span>
+          <div>
+            <Logo className="menu__logo" />
+            <p className="menu__tag">{site.tagline}</p>
+          </div>
           <button ref={closeBtn} type="button" className="menu__close" onClick={() => setOpen(false)}>
             Close
             <span aria-hidden="true">&#10005;</span>
@@ -152,8 +153,11 @@ export function Header() {
         </div>
 
         <div className="menu__foot">
-          <span>{site.hours}</span>
+          <span>{site.office}</span>
           <a href={`mailto:${site.email}`}>{site.email}</a>
+          <a href={site.instagramUrl} target="_blank" rel="noopener noreferrer">
+            @{site.instagram}
+          </a>
         </div>
       </div>
     </>

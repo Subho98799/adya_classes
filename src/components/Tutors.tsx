@@ -25,14 +25,14 @@ export function Tutors() {
       <div className="wrap">
         <div className="section-head">
           <div data-reveal>
-            <p className="eyebrow">04 / The mentors</p>
+            <p className="eyebrow">05 / The teachers</p>
             <h2 className="h2" id="tutors-title">
               The people who <em>explain it.</em>
             </h2>
           </div>
           <p className="section-head__aside" data-reveal>
-            Every file clears five checks before a student meets them: degree, address, Aadhaar, a live
-            teaching demo, and a subject test. Open any row to read the rest.
+            Experienced, qualified teachers for Classes 1st to 12th and all subjects. Every teacher is
+            subject-tested, interviewed and observed teaching a live class first. Open a row to read more.
           </p>
         </div>
 
@@ -72,14 +72,14 @@ export function Tutors() {
             ))}
           </div>
           <p className="filter-count" aria-live="polite">
-            {list.length} of {tutors.length} mentors
+            {list.length} of {tutors.length} teachers
           </p>
         </div>
 
         <div className="tutor-index" data-reveal>
           <div className="tutor-index__head" aria-hidden="true">
             <span>No.</span>
-            <span>Mentor</span>
+            <span>Teacher</span>
             <span>Teaches</span>
             <span>City</span>
             <span>Years</span>
@@ -128,9 +128,7 @@ export function Tutors() {
                         </div>
                         <div>
                           <dt>Area</dt>
-                          <dd>
-                            {tutor.areas}, {tutor.city}
-                          </dd>
+                          <dd>{tutor.areas}</dd>
                         </div>
                       </dl>
                       <button
@@ -151,7 +149,7 @@ export function Tutors() {
 
         {list.length === 0 && (
           <div className="empty">
-            No mentor matches that combination yet. We are still onboarding in{' '}
+            No teacher matches that combination yet. We are still onboarding in{' '}
             {city === 'All' ? 'this city' : city}
             {subject === 'All' ? '' : ` for ${subject}`}.{' '}
             <button

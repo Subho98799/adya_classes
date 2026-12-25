@@ -9,11 +9,12 @@ export function Method() {
           <div data-reveal>
             <p className="eyebrow">03 / How it works</p>
             <h2 className="h2" id="method-title">
-              How the hour <em>works.</em>
+              How the free <em>hour</em> works.
             </h2>
           </div>
           <p className="method__intro" data-reveal>
-            No sales call, no package, no annual contract. One class at your dining table decides it.
+            No sales call, no package, no annual contract. One free class, at home or online, decides the
+            rest.
           </p>
         </div>
 
@@ -32,11 +33,11 @@ export function Method() {
 
         <p className="method__note" data-reveal>
           <Check />
-          Free first class
+          Free demo classes
           <span aria-hidden="true">/</span>
-          Replacement in 48 hours
+          Teacher replacement
           <span aria-hidden="true">/</span>
-          Fees agreed in writing
+          Quality education
         </p>
       </div>
     </section>

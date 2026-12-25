@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Static media: includes binary MPEG-TS (.ts) HLS segments that are not TypeScript.
+    "public/**",
   ]),
 ]);
 

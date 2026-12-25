@@ -2,22 +2,25 @@
 
 import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
-import gsap from 'gsap';
 import { tutors } from '@/data/site';
 import { ArrowRight } from './icons';
 
 const rules: { id: string; keys: string[] }[] = [
+  {
+    id: 'subhojeet-mandal',
+    keys: ['computer', 'coding', 'code', 'python', 'programming', 'java', 'javascript', 'html', 'web', 'ai', 'artificial intelligence', 'machine learning', 'algorithm', 'software'],
+  },
   {
     id: 'ananya-sinha',
     keys: ['organic', 'chemistry', 'chemical', 'bond', 'mole', 'periodic', 'acid', 'base', 'salt', 'electrochem'],
   },
   {
     id: 'rohan-verma',
-    keys: ['electrostat', 'electric', 'charge', 'field', 'current', 'magnet', 'circuit', 'physics', 'optics', 'force', 'motion', 'kinematics', 'thermo', 'jee'],
+    keys: ['electrostat', 'electric', 'charge', 'field', 'current', 'magnet', 'circuit', 'physics', 'optics', 'force', 'motion', 'kinematics', 'thermo', 'jee', 'math', 'trigono', 'calculus', 'algebra', 'integral', 'derivative', 'geometry', 'probability'],
   },
   {
     id: 'saurabh-jha',
-    keys: ['math', 'trigono', 'calculus', 'algebra', 'integral', 'derivative', 'geometry', 'probability', 'coding', 'computer', 'python'],
+    keys: ['social', 'history', 'geography', 'civics', 'political', 'economic', 'sst', 'map'],
   },
   {
     id: 'neha-kumari',
@@ -25,7 +28,11 @@ const rules: { id: string; keys: string[] }[] = [
   },
   {
     id: 'priya-chatterjee',
-    keys: ['account', 'balance sheet', 'commerce', 'business', 'economic', 'journal', 'ledger', 'partnership'],
+    keys: ['account', 'balance sheet', 'commerce', 'business', 'journal', 'ledger', 'partnership'],
+  },
+  {
+    id: 'dilip-mandal',
+    keys: ['english', 'essay', 'grammar', 'literature', 'writing', 'comprehension', 'poem'],
   },
   {
     id: 'vikash-kumar-mahto',
@@ -33,7 +40,7 @@ const rules: { id: string; keys: string[] }[] = [
   },
 ];
 
-const chips = ['electrostatics', 'organic chemistry', 'balance sheets', 'trigonometry', 'biology diagrams'];
+const chips = ['electrostatics', 'organic chemistry', 'python coding', 'balance sheets', 'biology diagrams'];
 
 function findTutor(raw: string) {
   const query = raw.trim().toLowerCase();
@@ -61,12 +68,15 @@ export function DoubtDesk() {
     if (!result.current) return;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const card = result.current.firstElementChild;
-    if (!card) return;
-    gsap.fromTo(
-      card,
-      { y: 16, autoAlpha: 0 },
-      { y: 0, autoAlpha: 1, duration: 0.45, ease: 'power3.out' },
+    if (!card || typeof card.animate !== 'function') return;
+    const animation = card.animate(
+      [
+        { transform: 'translateY(16px)', opacity: 0 },
+        { transform: 'translateY(0)', opacity: 1 },
+      ],
+      { duration: 450, easing: 'cubic-bezier(0.165, 0.84, 0.44, 1)' },
     );
+    return () => animation.cancel();
   }, [match?.id, none]);
 
   const pick = (first: string) => {
@@ -83,7 +93,7 @@ export function DoubtDesk() {
             Bring us your worst <em>doubt.</em>
           </h2>
           <p className="doubt__copy">
-            Type it the way you would say it at the kitchen table. We will name the mentor who explains
+            Type it the way you would say it at the kitchen table. We will name the teacher who explains
             that exact thing best, so the free hour is with the right person.
           </p>
         </div>
@@ -108,7 +118,7 @@ export function DoubtDesk() {
               value={query}
               onChange={(event) => setQuery(event.target.value)}
             />
-            <button className="doubt__go" type="submit" aria-label="Find a mentor for this doubt">
+            <button className="doubt__go" type="submit" aria-label="Find a teacher for this doubt">
               <ArrowRight size={18} />
             </button>
           </form>
@@ -139,7 +149,9 @@ export function DoubtDesk() {
                   <p className="match__label">Best match / {match.subjects.join(' and ')}</p>
                   <h3 className="match__name">{match.name}</h3>
                   <p className="match__meta">
-                    {match.degree}, {match.college}. {match.city}, {match.areas}. {match.experience} teaching.
+                    {match.degree}
+                    {match.college ? `, ${match.college}` : ''}. {match.city}, {match.areas}.{' '}
+                    {match.experience} teaching.
                   </p>
                   <p className="match__quote">&ldquo;{match.quote}&rdquo;</p>
                   <div className="match__actions">
@@ -148,7 +160,7 @@ export function DoubtDesk() {
                       <ArrowRight />
                     </button>
                     <Link className="link" href="/#tutors">
-                      See all six mentors
+                      See all {tutors.length} teachers
                     </Link>
                   </div>
                 </div>

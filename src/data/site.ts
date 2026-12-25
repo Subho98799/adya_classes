@@ -4,7 +4,7 @@ export type Tutor = {
   first: string;
   initials: string;
   degree: string;
-  college: string;
+  college?: string;
   subjects: string[];
   boards: string[];
   classes: string;
@@ -27,37 +27,58 @@ export type Story = {
 
 export const site = {
   name: 'Adya Classes',
-  url: 'https://adyaclasses.in',
+  url: 'https://adya.education',
+  tagline: 'We assure your education',
+  slogan: 'Learn. Grow. Excel.',
   description:
-    'Verified 1-on-1 home tutors across Jharkhand for CBSE, ICSE and JAC students. Free first demo, Aadhaar-verified mentors, fees agreed in writing.',
-  phone: '+91 90000 00000',
-  whatsapp: '919000000000',
-  email: 'hello@adyaclasses.in',
+    'Classes 1st to 12th, all subjects including Computer Science and Coding. Adya Classes teaches at home in Sindri and nearby Dhanbad, and live online. Free demo class, teacher replacement and regular progress reports for parents.',
+  phone: '+91 70619 67694',
+  phone2: '+91 90311 39027',
+  whatsapp: '917061967694',
+  email: 'adyaclasses12@gmail.com',
+  instagram: 'adya.classes',
+  instagramUrl: 'https://instagram.com/adya.classes',
+  office: 'Sindri, Dhanbad, Jharkhand',
   hours: 'Mon to Sat, 8am to 8pm IST',
-  cities: ['Ranchi', 'Jamshedpur', 'Dhanbad', 'Bokaro', 'Hazaribagh', 'Deoghar', 'Dumka', 'Giridih'],
+  cities: ['Sindri', 'Dhanbad', 'Jharia', 'Bokaro'],
 };
 
 export const nav = [
-  { label: 'Find a Mentor', href: '/#doubt' },
-  { label: 'Our Tutors', href: '/#tutors' },
+  { label: 'Find a Teacher', href: '/#doubt' },
+  { label: 'Our Teachers', href: '/#tutors' },
   { label: 'Student Stories', href: '/#stories' },
   { label: 'For Parents', href: '/#parents' },
 ];
 
-export const classOptions = ['Class 6 to 8', 'Class 9 to 10', 'Class 11 to 12', 'JEE / NEET Foundation'];
+export const classOptions = ['Class 1 to 5', 'Class 6 to 8', 'Class 9 to 10', 'Class 11 to 12'];
 export const boardOptions = ['CBSE', 'ICSE / ISC', 'JAC Board'];
 export const subjectOptions = [
-  'Maths',
-  'Physics',
-  'Chemistry',
-  'Biology',
+  'Mathematics',
+  'Science',
   'English',
-  'Accounts / Commerce',
-  'Computer / Coding',
+  'Social Science',
+  'Hindi',
+  'Computer Science',
+  'Coding',
 ];
 export const timingOptions = ['Morning', 'Afternoon', 'Evening'];
 
 export const tutors: Tutor[] = [
+  {
+    id: 'subhojeet-mandal',
+    name: 'Subhojeet Mandal',
+    first: 'Subhojeet',
+    initials: 'SM',
+    degree: 'B.Tech CSE',
+    subjects: ['Computer Science', 'Coding'],
+    boards: ['CBSE', 'ICSE', 'JAC'],
+    classes: 'Class 6 to 12, Coding & AI foundations',
+    experience: '4 years',
+    city: 'Sindri',
+    areas: 'Sindri and Dhanbad',
+    quote:
+      'Computer Science teacher, programming specialist and AI engineering mentor. I teach students to build, debug and think in logic.',
+  },
   {
     id: 'rohan-verma',
     name: 'Rohan Verma',
@@ -69,8 +90,8 @@ export const tutors: Tutor[] = [
     boards: ['CBSE', 'ICSE'],
     classes: 'Class 9 to 12, JEE Foundation',
     experience: '5 years',
-    city: 'Jamshedpur',
-    areas: 'Bistupur and Sakchi',
+    city: 'Dhanbad',
+    areas: 'Bank More and Hirapur',
     quote: 'I break derivations down to everyday logic. Zero rote memorisation.',
   },
   {
@@ -84,9 +105,25 @@ export const tutors: Tutor[] = [
     boards: ['CBSE', 'JAC'],
     classes: 'Class 8 to 12, NEET',
     experience: '6 years',
-    city: 'Ranchi',
-    areas: 'Lalpur and Morabadi',
+    city: 'Sindri',
+    areas: 'Sindri and Jharia',
     quote: 'Organic chemistry becomes your highest scoring section once you see the patterns.',
+  },
+  {
+    id: 'dilip-mandal',
+    name: 'Dilip Mandal',
+    first: 'Dilip',
+    initials: 'DM',
+    degree: 'M.A. English, B.Ed',
+    college: 'Vinoba Bhave University',
+    subjects: ['English'],
+    boards: ['CBSE', 'ICSE', 'JAC'],
+    classes: 'Class 6 to 12',
+    experience: '25+ years',
+    city: 'Dhanbad',
+    areas: 'Dhanbad and Jharia',
+    quote:
+      'English subject expert with 25+ years of teaching experience. I teach students to read closely, think clearly and write answers that score.',
   },
   {
     id: 'vikash-kumar-mahto',
@@ -100,7 +137,7 @@ export const tutors: Tutor[] = [
     classes: 'Class 6 to 10',
     experience: '7 years',
     city: 'Dhanbad',
-    areas: 'Bank More and Hirapur',
+    areas: 'Dhanbad and Jharia',
     quote: 'Focused on the answer writing structure that board examiners actually reward.',
   },
   {
@@ -123,15 +160,16 @@ export const tutors: Tutor[] = [
     name: 'Saurabh Jha',
     first: 'Saurabh',
     initials: 'SJ',
-    degree: 'B.Tech, Computer Science',
-    college: 'BIT Mesra',
-    subjects: ['Maths'],
-    boards: ['CBSE', 'ICSE'],
-    classes: 'Class 8 to 12, coding',
-    experience: '4 years',
-    city: 'Ranchi',
-    areas: 'Kanke Road and Harmu',
-    quote: 'Visual problem solving for Maths, hands on logic for coding.',
+    degree: 'M.A. History, B.Ed',
+    college: 'Vinoba Bhave University',
+    subjects: ['Social Science'],
+    boards: ['CBSE', 'ICSE', 'JAC'],
+    classes: 'Class 6 to 10',
+    experience: '6 years',
+    city: 'Sindri',
+    areas: 'Sindri and Dhanbad',
+    quote:
+      'History, civics and geography become easy once you learn to connect events, maps and real life.',
   },
   {
     id: 'neha-kumari',
@@ -144,21 +182,31 @@ export const tutors: Tutor[] = [
     boards: ['CBSE', 'JAC'],
     classes: 'Class 7 to 12, NEET Foundation',
     experience: '5 years',
-    city: 'Dumka',
-    areas: 'Dumka and Deoghar',
+    city: 'Dhanbad',
+    areas: 'Dhanbad and Bokaro',
     quote: 'Diagrams, NCERT line by line clarity, and a rapid fire revision every week.',
   },
 ];
 
-export const tutorCities = ['All', 'Ranchi', 'Jamshedpur', 'Dhanbad', 'Bokaro', 'Dumka'];
-export const tutorSubjects = ['All', 'Maths', 'Physics', 'Chemistry', 'Biology', 'Commerce', 'English'];
+export const tutorCities = ['All', 'Sindri', 'Dhanbad', 'Bokaro'];
+export const tutorSubjects = [
+  'All',
+  'Maths',
+  'Physics',
+  'Chemistry',
+  'Biology',
+  'Commerce',
+  'English',
+  'Computer Science',
+  'Coding',
+];
 
 export const stories: Story[] = [
   {
     id: 'aarav',
     kind: 'student',
     name: 'Aarav Raj',
-    meta: 'Class 12 CBSE, DPS Ranchi',
+    meta: 'Class 12 CBSE, Sindri',
     metric: 'Physics 54% to 91%',
     quote:
       'I stopped nodding along in class. Ananya ma\u2019am made me redo electrostatics from the basics, and not once did she make me feel stupid for asking what a field actually is.',
@@ -170,15 +218,17 @@ export const stories: Story[] = [
     kind: 'parent',
     name: 'Mrs. Sunita Devi',
     meta: 'Mother of a Class 10 JAC student, Dhanbad',
+    metric: '2 hours saved daily',
     quote:
-      'A verified female tutor at home changed our mornings. My daughter saves two hours of auto rickshaw travel to coaching and starts her homework before dinner.',
+      'A verified female teacher at home changed our mornings. My daughter saves two hours of auto rickshaw travel to coaching and starts her homework before dinner.',
     tone: 'sand',
   },
   {
     id: 'ishita',
     kind: 'student',
     name: 'Ishita Sen',
-    meta: 'Class 10 ICSE, Carmel School Jamshedpur',
+    meta: 'Class 10 ICSE, Dhanbad',
+    metric: 'Maths 61% to 88%',
     quote:
       'My school teacher rushed through trigonometry. Rohan sir spent three days on my doubts until it clicked. He never once looked at the clock.',
     tone: 'white',
@@ -188,6 +238,7 @@ export const stories: Story[] = [
     kind: 'student',
     name: 'Pranav Tiwari',
     meta: 'Class 11 Commerce, Bokaro',
+    metric: 'Accounts 72% to 94%',
     quote:
       'Accounts was the subject I dreaded. Priya ma\u2019am started with one balance sheet a day, and now it is the paper I finish first.',
     tone: 'forest',
@@ -196,39 +247,44 @@ export const stories: Story[] = [
     id: 'rajeshwar',
     kind: 'parent',
     name: 'Mr. Rajeshwar Prasad',
-    meta: 'Father of a Class 8 student, Dumka',
+    meta: 'Father of a Class 8 student, Dhanbad',
+    metric: 'Report every Sunday',
     quote:
-      'Every Sunday I get a message saying which chapters were covered and where my son is still weak. The tutor arrives at 6pm, and he arrives at 6pm.',
+      'Every Sunday I get a message saying which chapters were covered and where my son is still weak. The teacher arrives at 6pm, and he arrives at 6pm.',
     tone: 'white',
   },
-];
-
-export const proofStats = [
-  { value: '420+', label: 'families taught' },
-  { value: '4.9', label: 'average rating' },
-  { value: '7', label: 'cities covered' },
 ];
 
 export const parentPoints = [
   {
     n: '01',
-    title: 'Five step vetting',
-    body: 'Every tutor clears Aadhaar and address verification, a degree audit and a live teaching demo before stepping into your home.',
+    title: 'Experienced, qualified teachers',
+    body: 'Subject interviews, a teaching demo and a background conversation before a teacher is assigned to your child.',
   },
   {
     n: '02',
-    title: 'Zero drama replacement',
-    body: 'If the learning is not clicking after a few weeks, send one WhatsApp message. A new tutor is in front of you within 48 hours, at no extra cost.',
+    title: 'Teacher replacement',
+    body: 'If the teaching style is not working, tell us. We arrange a replacement teacher without restarting the process or charging for the change.',
   },
   {
     n: '03',
-    title: 'Weekly WhatsApp report',
-    body: 'Every Sunday you get the chapters covered, test scores and weak areas. No surprises two weeks before the board exam.',
+    title: 'Personalised learning plan',
+    body: 'The first demo tells us where the child actually is. Lessons, practice and revision are planned around that gap, not around a fixed syllabus calendar.',
   },
   {
     n: '04',
-    title: 'Fees written down',
-    body: 'One monthly quote, agreed in writing before the first paid class. No agency cut, no negotiation at your door.',
+    title: 'Regular progress tracking',
+    body: 'Short tests, chapter checkpoints and a weekly note on what improved and what still needs work, shared with the parent.',
+  },
+  {
+    n: '05',
+    title: 'Parent support & communication',
+    body: 'You are not guessing from a report card. Attendance, homework and concerns are a WhatsApp message away.',
+  },
+  {
+    n: '06',
+    title: 'Focused concepts, not rote learning',
+    body: 'We teach the reasoning behind the answer, so the same idea still works when the question is phrased differently in the exam.',
   },
 ];
 
@@ -236,53 +292,48 @@ export const steps = [
   {
     n: '01',
     title: 'Tell us the doubt.',
-    text: 'The chapter, the board, the locality. Thirty seconds, no card details, no account.',
+    text: 'The class, the subject, the locality. One short message, no card details and no account.',
   },
   {
     n: '02',
     title: 'Meet the match.',
-    text: 'A verified mentor comes home for a full class. You watch how they explain before you pay anything.',
+    text: 'A qualified teacher takes a full demo class, at home or online. Watch how they explain before you pay anything.',
   },
   {
     n: '03',
     title: 'Keep the hour.',
-    text: 'If it clicks, the monthly fee is agreed in writing. If it does not, you walk away owing nothing.',
+    text: 'If it clicks, the monthly plan is agreed in writing. If it does not, we replace the teacher or you owe nothing.',
   },
 ];
 
 export const faqs = [
   {
-    q: 'Is the first demo class genuinely free?',
-    a: 'Yes. One full class at home, no registration fee, no card details. You pay only if you decide to continue with the same tutor.',
+    q: 'Which classes and subjects do you teach?',
+    a: 'Classes 1st to 12th, all subjects. The core subjects are Mathematics, Science, English, Social Science and Hindi, along with Computer Science and Coding, for CBSE, ICSE and JAC students. Need a specific chapter or language paper? Ask on WhatsApp.',
   },
   {
-    q: 'Can we request a female home tutor?',
-    a: 'Yes, and it is the most common request we get. Mention it in the form and we will only send verified female mentors for that slot.',
+    q: 'Why to choose Adya Classes?',
+    a: 'Because the teacher is matched to your child, not to a batch. You get a free demo before paying, home or live online classes, a personalised learning plan, regular progress reports, teacher replacement if the fit is not right, and expert teachers for every subject — including Computer Science, Coding and AI foundations.',
   },
   {
-    q: 'Which boards and classes do you cover across Jharkhand?',
-    a: 'CBSE, ICSE and JAC from Class 6 to 12, plus JEE and NEET foundation. Home tuition is available in Ranchi, Jamshedpur, Dhanbad, Bokaro, Hazaribagh, Deoghar, Dumka and Giridih.',
+    q: 'Is the demo class really free?',
+    a: 'Yes. One full class, at home or online, with no registration fee and no card details. Free demo classes are available for all classes. You pay only if you decide to continue.',
+  },
+  {
+    q: 'Do you teach at home or online?',
+    a: 'Both. Home tuition is available in Sindri and nearby Dhanbad, including Jharia and Bokaro. Live online classes are available anywhere, with the same teacher and the same progress reports.',
+  },
+  {
+    q: 'How does teacher replacement work?',
+    a: 'If the teaching style is not suiting your child, send one WhatsApp message. We arrange a replacement teacher and a fresh demo. You do not pay for the changeover or lose the progress notes.',
   },
   {
     q: 'How are monthly fees decided and paid?',
-    a: 'Fees depend on the class, subject and number of weekly classes. You get the exact monthly amount in writing before the demo. Pay by UPI or bank transfer directly to the tutor, at the end of each month.',
+    a: 'Fees depend on the class, subject and number of weekly classes. You get the exact monthly amount in writing before the demo. Pay by UPI or bank transfer at the end of each month.',
   },
   {
-    q: 'What if we want to change the tutor mid session?',
-    a: 'One WhatsApp message is enough. We arrange a replacement demo within 48 hours and do not charge for the changeover.',
+    q: 'Can we request a female teacher?',
+    a: 'Yes. Mention it in the form and we will only propose female teachers for that slot.',
   },
 ];
 
-export const heroTutor = {
-  name: 'Ananya Sinha',
-  initials: 'AS',
-  degree: 'M.Sc. Chemistry, Ranchi University',
-  city: 'Ranchi',
-  areas: 'Lalpur and Morabadi',
-  chip: 'ID and degree verified',
-  chapter: 'Ch. 4 Chemical bonding',
-  status: 'Doubt cleared',
-  note: 'First time Chemistry actually made sense before pre boards.',
-  rating: '4.9/5 from 420+ Jharkhand students',
-  thisWeek: '4 classes done',
-};

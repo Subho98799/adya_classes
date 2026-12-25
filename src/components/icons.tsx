@@ -1,3 +1,11 @@
+export function Play({ size = 14 }: { size?: number }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 14 14" fill="none" aria-hidden="true">
+      <path d="M4.2 2.6v8.8L11.4 7 4.2 2.6Z" fill="currentColor" />
+    </svg>
+  );
+}
+
 export function Check({ size = 12 }: { size?: number }) {
   return (
     <svg width={size} height={size} viewBox="0 0 12 12" fill="none" aria-hidden="true">

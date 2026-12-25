@@ -1,7 +1,6 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import gsap from 'gsap';
 import {
   boardOptions,
   classOptions,
@@ -59,13 +58,17 @@ export function QueryForm() {
   useEffect(() => {
     if (!sent) return;
     confirmRef.current?.focus();
-    if (!stampRef.current) return;
+    const stamp = stampRef.current;
+    if (!stamp || typeof stamp.animate !== 'function') return;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    gsap.fromTo(
-      stampRef.current,
-      { scale: 1.9, rotate: -26, autoAlpha: 0 },
-      { scale: 1, rotate: -7, autoAlpha: 1, duration: 0.55, ease: 'back.out(1.8)' },
+    const animation = stamp.animate(
+      [
+        { transform: 'scale(1.9) rotate(-26deg)', opacity: 0 },
+        { transform: 'scale(1) rotate(-7deg)', opacity: 1 },
+      ],
+      { duration: 550, easing: 'cubic-bezier(0.175, 0.885, 0.32, 1.3)', fill: 'both' },
     );
+    return () => animation.cancel();
   }, [sent]);
 
   const set = <K extends keyof FormState>(key: K, value: FormState[K]) => {
@@ -123,10 +126,10 @@ export function QueryForm() {
       ['Phone', `+91 ${form.phone}`],
       [
         'Preference',
-        `${form.female ? 'Female tutor' : 'No preference'}${form.timing ? `, ${form.timing.toLowerCase()} slots` : ''}`,
+        `${form.female ? 'Female teacher' : 'No preference'}${form.timing ? `, ${form.timing.toLowerCase()} slots` : ''}`,
       ],
     ];
-    if (tutor) summary.splice(1, 0, ['Requested tutor', tutor]);
+    if (tutor) summary.splice(1, 0, ['Requested teacher', tutor]);
 
     const text = [
       `Hi Adya Classes, I would like to book a free demo. Reference ${ref}.`,
@@ -135,9 +138,9 @@ export function QueryForm() {
       `Subjects: ${form.subjects.join(', ')}`,
       `Locality: ${form.locality}, ${form.city}`,
       `Phone: +91 ${form.phone}`,
-      form.female ? 'Preference: female tutor' : '',
+      form.female ? 'Preference: female teacher' : '',
       form.timing ? `Preferred timing: ${form.timing}` : '',
-      tutor ? `Requested tutor: ${tutor}` : '',
+      tutor ? `Requested teacher: ${tutor}` : '',
     ]
       .filter(Boolean)
       .join('\n');
@@ -153,36 +156,42 @@ export function QueryForm() {
     <section className="book section" id="book" aria-labelledby="book-title">
       <div className="wrap book__grid">
         <div className="book__intro" data-reveal>
-          <p className="eyebrow">07 / Free demo</p>
+          <p className="eyebrow">08 / Free demo</p>
           <h2 className="h2 book__title" id="book-title">
             Start with a <em>free hour.</em>
           </h2>
           <p className="book__copy">
-            Tell us the class, the board and the locality. We reply on WhatsApp within 12 hours with a
-            mentor and a time that fits your evening.
+            Tell us the class, the subject and the locality. We reply on WhatsApp with a teacher and a
+            time that fits your evening, so the free demo class is with the right person.
           </p>
 
           <ul className="book__assure">
             <li>
               <Check />
-              One full class at home. No card, no registration fee.
+              One full class at home or online. No card, no registration fee.
             </li>
             <li>
               <Check />
-              Aadhaar and degree checked before the first visit.
+              A qualified teacher matched to the class and subject.
             </li>
             <li>
               <Check />
-              The monthly fee in writing before you pay anything.
+              Teacher replacement if the teaching style is not the right fit.
             </li>
           </ul>
 
           <p className="book__contact">
-            Prefer to type on WhatsApp?
+            Prefer to call or type on WhatsApp?
             <br />
             <a href={`https://wa.me/${site.whatsapp}`} target="_blank" rel="noopener noreferrer">
               {site.phone}
             </a>
+            <br />
+            <a href={`tel:${site.phone2.replace(/\s/g, '')}`}>{site.phone2}</a>
+            <br />
+            <a href={`mailto:${site.email}`}>{site.email}</a>
+            <br />
+            {site.office}
             <br />
             {site.hours}
           </p>
@@ -408,7 +417,7 @@ export function QueryForm() {
                         id="f-locality"
                         className="input"
                         type="text"
-                        placeholder="Lalpur, Bistupur, Hirapur"
+                        placeholder="Sindri, Bank More, Hirapur"
                         value={form.locality}
                         onChange={(event) => set('locality', event.target.value)}
                         aria-invalid={!!errors.locality}
@@ -450,7 +459,7 @@ export function QueryForm() {
                           onChange={(event) => set('female', event.target.checked)}
                         />
                         <span>
-                          <ShieldCheck size={12} /> Prefer a female tutor
+                          <ShieldCheck size={12} /> Prefer a female teacher
                         </span>
                       </label>
                     </div>
@@ -468,10 +477,10 @@ export function QueryForm() {
 
                 <div className="form__foot">
                   <p className="form__privacy">
-                    No registration fee. No card. We only call about this demo.
+                    Free demo classes for all classes. No registration fee, no card.
                   </p>
                   <button type="submit" className="btn form__submit">
-                    Request my free demo
+                    Request my free demo class
                     <ArrowRight />
                   </button>
                 </div>

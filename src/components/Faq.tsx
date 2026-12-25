@@ -10,7 +10,7 @@ export function Faq() {
     <section className="section" id="faq" aria-labelledby="faq-title">
       <div className="wrap faq__grid">
         <div className="faq__head" data-reveal>
-          <p className="eyebrow">08 / Questions</p>
+          <p className="eyebrow">09 / Questions</p>
           <h2 className="h2" id="faq-title">
             Before you <em>ask.</em>
           </h2>

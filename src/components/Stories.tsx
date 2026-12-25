@@ -2,7 +2,6 @@
 
 import { useEffect, useRef, useState } from 'react';
 import type { KeyboardEvent as ReactKeyboardEvent, PointerEvent as ReactPointerEvent } from 'react';
-import gsap from 'gsap';
 import { stories } from '@/data/site';
 import { ArrowLeft, ArrowRight } from './icons';
 
@@ -23,46 +22,65 @@ export function Stories() {
   const direction = useRef(1);
   const busy = useRef(false);
   const dragStart = useRef<number | null>(null);
-  const outTween = useRef<ReturnType<typeof gsap.to> | null>(null);
+  const outAnim = useRef<Animation[] | null>(null);
+  const inAnim = useRef<Animation[] | null>(null);
 
   const list = stories.filter((story) => tab === 'all' || story.kind === tab);
   const story = list[index] ?? list[0];
 
   /* Slide the new story in from the direction of travel. */
   useEffect(() => {
+    outAnim.current?.forEach((animation) => animation.cancel());
+    outAnim.current = null;
+
     const main = stage.current?.querySelector<HTMLElement>('.story-stage__main');
     const side = stage.current?.querySelector<HTMLElement>('.story-stage__side');
-    if (!main) return;
-
-    if (reduceMotion()) {
+    if (!main) {
+      busy.current = false;
+      return;
+    }
+    if (reduceMotion() || typeof main.animate !== 'function') {
       busy.current = false;
       return;
     }
 
-    const tl = gsap.timeline({
-      defaults: { ease: 'power3.out' },
-      onComplete: () => {
-        busy.current = false;
-      },
-    });
-    tl.fromTo(
-      main,
-      { x: direction.current * 44, autoAlpha: 0 },
-      { x: 0, autoAlpha: 1, duration: 0.45 },
+    const ease = 'cubic-bezier(0.165, 0.84, 0.44, 1)';
+    const inMain = main.animate(
+      [
+        { transform: `translateX(${direction.current * 44}px)`, opacity: 0 },
+        { transform: 'translateX(0)', opacity: 1 },
+      ],
+      { duration: 450, easing: ease, fill: 'both' },
     );
-    if (side) {
-      tl.fromTo(
-        side,
-        { x: direction.current * 20, autoAlpha: 0 },
-        { x: 0, autoAlpha: 1, duration: 0.4 },
-        0.06,
-      );
-    }
+    const inSide = side?.animate(
+      [
+        { transform: `translateX(${direction.current * 20}px)`, opacity: 0 },
+        { transform: 'translateX(0)', opacity: 1 },
+      ],
+      { duration: 400, delay: 60, easing: ease, fill: 'both' },
+    );
+    inAnim.current = inSide ? [inMain, inSide] : [inMain];
+
+    const done = () => {
+      busy.current = false;
+    };
+    inMain.addEventListener('finish', done, { once: true });
 
     return () => {
-      tl.kill();
+      inMain.removeEventListener('finish', done);
+      inMain.cancel();
+      inSide?.cancel();
+      inAnim.current = null;
     };
   }, [index, tab]);
+
+  useEffect(
+    () => () => {
+      outAnim.current?.forEach((animation) => animation.cancel());
+      inAnim.current?.forEach((animation) => animation.cancel());
+    },
+    [],
+  );
 
   const move = (step: number) => {
     if (busy.current || list.length < 2) return;
@@ -70,25 +88,40 @@ export function Stories() {
     const main = stage.current?.querySelector<HTMLElement>('.story-stage__main');
     const side = stage.current?.querySelector<HTMLElement>('.story-stage__side');
 
-    if (reduceMotion() || !main) {
+    if (reduceMotion() || !main || typeof main.animate !== 'function') {
       setIndex((current) => (current + step + list.length) % list.length);
       return;
     }
 
     busy.current = true;
-    outTween.current = gsap.to([main, side].filter(Boolean), {
-      x: -step * 30,
-      autoAlpha: 0,
-      duration: 0.22,
-      ease: 'power2.in',
-      onComplete: () => {
+    const easing = 'cubic-bezier(0.55, 0.085, 0.68, 0.53)';
+    const outMain = main.animate(
+      [
+        { transform: 'translateX(0)', opacity: 1 },
+        { transform: `translateX(${-step * 30}px)`, opacity: 0 },
+      ],
+      { duration: 220, easing, fill: 'both' },
+    );
+    const outSide = side?.animate(
+      [
+        { transform: 'translateX(0)', opacity: 1 },
+        { transform: `translateX(${-step * 30}px)`, opacity: 0 },
+      ],
+      { duration: 220, easing, fill: 'both' },
+    );
+    outAnim.current = outSide ? [outMain, outSide] : [outMain];
+    outMain.addEventListener(
+      'finish',
+      () => {
         setIndex((current) => (current + step + list.length) % list.length);
       },
-    });
+      { once: true },
+    );
   };
 
   const pickTab = (next: (typeof tabs)[number]['id']) => {
-    outTween.current?.kill();
+    outAnim.current?.forEach((animation) => animation.cancel());
+    outAnim.current = null;
     busy.current = false;
     direction.current = 1;
     setTab(next);
@@ -126,7 +159,7 @@ export function Stories() {
       <div className="wrap">
         <div className="section-head">
           <div data-reveal>
-            <p className="eyebrow">06 / Proof</p>
+            <p className="eyebrow">07 / Proof</p>
             <h2 className="h2" id="stories-title">
               The relief has <em>names.</em>
             </h2>
@@ -200,20 +233,18 @@ export function Stories() {
 
         <div className="stats" data-reveal-group>
           <div data-reveal-item>
-            <strong data-count="420" data-suffix="+">
-              420+
-            </strong>
-            <span>families taught</span>
+            <strong data-count="12">12</strong>
+            <span>classes, 1st to 12th</span>
           </div>
           <div data-reveal-item>
-            <strong data-count="4.9" data-decimals="1">
-              4.9
-            </strong>
-            <span>average rating</span>
+            <strong data-count="5">5</strong>
+            <span>core subjects</span>
           </div>
           <div data-reveal-item>
-            <strong data-count="7">7</strong>
-            <span>cities covered</span>
+            <strong data-count="100" data-suffix="%">
+              100%
+            </strong>
+            <span>demo class free</span>
           </div>
         </div>
       </div>

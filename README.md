@@ -1,17 +1,14 @@
 # Adya Classes
 
-Marketing site for Adya Classes, a 1-on-1 home tuition service across Jharkhand.
-The design is built around a marked answer sheet: warm paper, ruled margins and a
-terracotta pen mark. See [DESIGN.md](./DESIGN.md) for the concept, art direction and
-the decisions taken during QA.
+Marketing website for Adya Classes — home tuition and live online classes for Classes 1st to 12th in Sindri, Dhanbad and nearby Jharkhand.
 
 ## Stack
 
 - Next.js 16 (App Router, Turbopack)
 - React 19
-- Tailwind CSS 4 imported in `src/app/globals.css`, with the page itself written as
-  hand-authored CSS against design tokens
-- `next/font` for Fraunces, Plus Jakarta Sans and JetBrains Mono
+- Hand-authored CSS in `src/app/globals.css` (Tailwind CSS 4 is imported and used as the Turbopack CSS pipeline)
+- `next/font`: Bricolage Grotesque (display), DM Sans (body), JetBrains Mono (labels)
+- `hls.js` (loaded only after a gallery reel is tapped) for chunked HLS playback of the Instagram reels
 
 ## Running locally
 
@@ -33,23 +30,17 @@ npx tsc --noEmit
 
 ```text
 src/app/            layout, page, 404, robots, sitemap, fonts, global styles
-src/components/     Header, Hero, QueryForm, Tutors, Stories, Faq, Footer, icons
-src/data/site.ts    all copy, tutors, stories, FAQs and contact details
-public/             hero photo, OG card
-art/                source SVG for the hero answer sheet
-.candidates/        scratch scripts used to raster the artwork and take previews
+src/components/     Header, Hero, Ticker, DoubtDesk, Method, Classroom, Tutors,
+                    Stories, QueryForm, Faq, Footer, Motion, Logo, icons
+src/data/site.ts    all copy, teachers, stories, FAQs and contact details
+public/             logo, OG image and gallery media
+public/gallery/     real photos and face-cam reels from @adya.classes
 ```
 
-The hero image is generated from `art/hero-desk.svg`. Re-raster it with:
+## Gallery reels
 
-```bash
-node .candidates/raster.mjs
-```
+Reels live under `public/gallery/reels/<slug>/` as HLS playlists (`index.m3u8`) with 6-second MPEG-TS segments and a WebP poster. Nothing is downloaded until a visitor taps a reel; playback then fetches only the next few seconds as needed and pauses when the card scrolls out of view.
 
-This writes a 1400x1750 `public/hero-desk.webp` with the artwork filling the canvas.
+## Deployment
 
-## Content to replace before publishing
-
-The copy ships with a fictional demo set. Replace the placeholders listed at the end
-of [DESIGN.md](./DESIGN.md): WhatsApp number, email, tutor names and quotes,
-testimonials, metrics and the site URL in `src/data/site.ts`.
+Fully static output on Vercel's free tier — no environment variables, API keys or server runtime needed. Gallery media is served locally with long-lived immutable caching. Build command `npm run build`, output handled by Next.js.
